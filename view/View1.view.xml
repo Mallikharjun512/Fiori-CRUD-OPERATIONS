@@ -1,0 +1,138 @@
+<mvc:View controllerName="train.project1.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    <!-- <List id="_IDGenListitem"
+            headerText="Categories"
+            items="{/Categories}">
+            <StandardListItem id="_IDitems"
+                title="{Name}"
+                description="{Description}"
+                />
+</List> -->
+    <Panel id="panel_id" 
+             headerText="Products"
+             class="sapUiResponsiveContentPadding"
+             expandable="true" 
+             expanded="false">
+    <ComboBox id="_IDGenListitem"  
+    items="{/Categories}" 
+    selectionChange="onSelectionChange">
+        <items>
+        <core:Item id= "_IDitems1"   text="{Name}"/>
+        </items>
+    </ComboBox>
+    <List id="Categorieslist" 
+    headerText="list of items" 
+    items="{Products}">
+        <items>
+            <StandardListItem id="_IDitems" 
+             title="{Name}" 
+             info="{Price}" 
+             infoState="Success" >
+             </StandardListItem>
+        </items>
+    </List> 
+	</Panel>
+
+        <Panel id="panelid"
+         headerText="Products table display"
+         class="sapUiResponsiveContentPadding"
+         expandable="true" 
+         expanded="false">
+         <Toolbar width="100%" id="toolbar_1">
+<content>
+  <Button  text="CreateProduct" id="Create" activeIcon="sap-icon://create" 
+  icon="sap-icon://create" press="onCreateProduct" />
+
+
+  <Button  text="CreateProduct1" id="Create1" activeIcon="sap-icon://create" 
+  icon="sap-icon://create" press="onSaveEntry" />
+
+  <Button  text="Delete" id="Create2" activeIcon="sap-icon://Delete" 
+  icon="sap-icon://delete"  press="onDeleteEntry" />
+
+  <Button  text="Update" id="update" activeIcon="sap-icon://update" 
+  icon="sap-icon://create"  press="onUpdateEntry" />
+
+  
+
+</content>
+
+</Toolbar>
+
+        <Table id="TableItems"
+         inset="true"
+         mode="MultiSelect"
+         updateFinished="onListUpdateFinished"
+         items="{
+         path:'/Products',
+         sorter:{path: 'Rating, Supplier/Address/City',
+                descending:false
+                },    
+         parameters: {
+         expand : 'Category, Supplier'
+         }
+         }"
+         >
+        <headerToolbar>
+			<OverflowToolbar id="Id_1">
+				<Title id="Title"
+                 text="Products" 
+                 level="H1"/>
+			</OverflowToolbar>
+		</headerToolbar>
+        <columns>
+        <Column id="Col_1" >
+		<Text text="Name" id="Text_1"/>
+        </Column>
+        <Column id="Col_2" >
+		<Text text="Description" id="Text_45"/>
+        </Column>
+        <Column id="Col_3" >
+		<Text text="Rating"  id="Text_41"/>
+        </Column>
+        <Column id="Col_4">
+		<Text text="Category" 
+        id="Text_3"/></Column>
+        <Column id="Col_5">
+		<Text text="Supplier" 
+        id="Text_4"/></Column>
+        <Column id="Col_6">
+		<Text text="SupplierCountry"
+         id="Text_5"/></Column>
+        <Column id="Col_7">
+		<Text text="SupplierCity" 
+        id="Text_6"/></Column>
+        </columns>
+        <items>
+      <ColumnListItem id="Columnlis_id">
+         <cells>
+            <Text id="Text_12" 
+			text="{Name}"/>
+            <Text id="Text_13" 
+			text="{Description}"/>
+            <Text id="Text_14" 
+            text="{Rating}"/>
+            <Text id="Text_56"
+			text="{Category/Name}"/>
+             <Text id="Text_15" 
+			 text="{Supplier/Name}"/>
+             <Text id="Text_16" 
+			 text="{Supplier/Address/Country}"/>
+             <Text id="Text_17" 
+			 text="{Supplier/Address/City}"/>
+         </cells>
+      </ColumnListItem>
+   </items>
+
+
+</Table>
+</Panel>
+
+
+	
+    </Page>
+    <core:Fragment id="idFrag" fragmentName="train.project1.view.Fragment.Product" type="XML" />
+</mvc:View>

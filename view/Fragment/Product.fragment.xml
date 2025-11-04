@@ -1,0 +1,22 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Dialog id="d1" title="Create Product" draggable="true" resizable="true">
+        <VBox id="d2" class="sapUiSmallMargin">
+        <Input id="d3" value="{ID}" placeholder="ID" />
+        
+            <Input id="d4" value="{Name}" placeholder="Name" />
+            <Input id="d5" value="{Description}" placeholder="Description" />
+            <Input id="d6" value="{Price}" placeholder="Price" type="Number" />
+            <Input id="d7" value="{Rating}" placeholder="Rating" type="Number" />
+            
+        </VBox>
+        <beginButton>
+            <Button id="d_1" text="Save" press="onSaveProduct" type="Emphasized" />
+        </beginButton>
+        <endButton>
+            <Button id="d_2" text="Cancel" press="onCancelProduct" />
+        </endButton>
+        
+    </Dialog>
+</core:FragmentDefinition>
